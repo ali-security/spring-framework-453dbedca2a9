@@ -109,7 +109,7 @@ public class PathResourceResolver extends AbstractResourceResolver {
 	protected Mono<Resource> getResource(String resourcePath, Resource location) {
 		try {
 			Resource resource = location.createRelative(resourcePath);
-			if (resource.isReadable()) {
+			if (resource.exists() && resource.isReadable()) {
 				if (checkResource(resource, location)) {
 					return Mono.just(resource);
 				}
